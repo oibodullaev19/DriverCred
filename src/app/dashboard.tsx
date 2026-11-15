@@ -95,6 +95,9 @@ export default function DashboardScreen() {
     }, [user]),
   );
 
+  const comingSoon = () =>
+    Alert.alert("Coming Soon", "This feature is planned for a future sprint.");
+
   const handleLogout = async () => {
     try {
       await signOut(auth);
@@ -204,7 +207,7 @@ export default function DashboardScreen() {
             </Text>
           </TouchableOpacity>
 
-          <TouchableOpacity style={styles.menuCard}>
+          <TouchableOpacity style={styles.menuCard} onPress={comingSoon}>
             <Ionicons name="clipboard-outline" size={32} color="#07569C" />
 
             <Text style={styles.menuTitle}>Driver Evaluations</Text>
@@ -214,7 +217,7 @@ export default function DashboardScreen() {
             </Text>
           </TouchableOpacity>
 
-          <TouchableOpacity style={styles.menuCard}>
+          <TouchableOpacity style={styles.menuCard} onPress={comingSoon}>
             <Ionicons name="business-outline" size={32} color="#07569C" />
 
             <Text style={styles.menuTitle}>Company Profile</Text>
@@ -275,7 +278,7 @@ export default function DashboardScreen() {
             </Text>
           </TouchableOpacity>
 
-          <TouchableOpacity style={styles.menuCard}>
+          <TouchableOpacity style={styles.menuCard} onPress={comingSoon}>
             <Ionicons name="settings-outline" size={32} color="#07569C" />
 
             <Text style={styles.menuTitle}>Settings</Text>
