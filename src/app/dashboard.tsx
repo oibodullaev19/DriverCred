@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useCallback, useEffect, useState } from "react";
 
 import {
   ActivityIndicator,
@@ -10,10 +10,17 @@ import {
 } from "react-native";
 
 import { Ionicons } from "@expo/vector-icons";
-import { router } from "expo-router";
+import { router, useFocusEffect } from "expo-router";
 
 import { signOut } from "firebase/auth";
-import { doc, getDoc } from "firebase/firestore";
+import {
+  collection,
+  doc,
+  getDoc,
+  getDocs,
+  query,
+  where,
+} from "firebase/firestore";
 
 import { auth, db } from "../config/firebase";
 
@@ -62,6 +69,31 @@ export default function DashboardScreen() {
 
     loadUserProfile();
   }, [user]);
+
+  // Number of pending verification requests (driver badge).
+  // Reloads every time the dashboard comes back into view.
+  const [pendingCount, setPendingCount] = useState(0);
+
+  useFocusEffect(
+    useCallback(() => {
+      const loadPending = async () => {
+        if (!user) return;
+        try {
+          const snap = await getDocs(
+            query(
+              collection(db, "verificationRequests"),
+              where("driverId", "==", user.uid),
+              where("status", "==", "pending"),
+            ),
+          );
+          setPendingCount(snap.size);
+        } catch (error) {
+          setPendingCount(0);
+        }
+      };
+      loadPending();
+    }, [user]),
+  );
 
   const handleLogout = async () => {
     try {
@@ -142,7 +174,10 @@ export default function DashboardScreen() {
 
       {isEmployer ? (
         <View style={styles.menuGrid}>
-          <TouchableOpacity style={styles.menuCard}>
+          <TouchableOpacity
+            style={styles.menuCard}
+            onPress={() => router.push("/search")}
+          >
             <Ionicons name="search-outline" size={32} color="#07569C" />
 
             <Text style={styles.menuTitle}>Driver Search</Text>
@@ -152,17 +187,20 @@ export default function DashboardScreen() {
             </Text>
           </TouchableOpacity>
 
-          <TouchableOpacity style={styles.menuCard}>
+          <TouchableOpacity
+            style={styles.menuCard}
+            onPress={() => router.push("/my-requests")}
+          >
             <Ionicons
               name="shield-checkmark-outline"
               size={32}
               color="#35A936"
             />
 
-            <Text style={styles.menuTitle}>Verification Requests</Text>
+            <Text style={styles.menuTitle}>My Requests</Text>
 
             <Text style={styles.menuDescription}>
-              Manage employment verification requests
+              Track your verification requests
             </Text>
           </TouchableOpacity>
 
@@ -214,16 +252,27 @@ export default function DashboardScreen() {
             </Text>
           </TouchableOpacity>
 
-          <TouchableOpacity style={styles.menuCard}>
+          <TouchableOpacity
+            style={styles.menuCard}
+            onPress={() => router.push("/requests")}
+          >
             <Ionicons
               name="shield-checkmark-outline"
               size={32}
               color="#35A936"
             />
 
-            <Text style={styles.menuTitle}>Verification</Text>
+            {pendingCount > 0 ? (
+              <View style={styles.badge}>
+                <Text style={styles.badgeText}>{pendingCount}</Text>
+              </View>
+            ) : null}
 
-            <Text style={styles.menuDescription}>View verification status</Text>
+            <Text style={styles.menuTitle}>Verification Requests</Text>
+
+            <Text style={styles.menuDescription}>
+              Approve or deny employer requests
+            </Text>
           </TouchableOpacity>
 
           <TouchableOpacity style={styles.menuCard}>
@@ -374,6 +423,25 @@ const styles = StyleSheet.create({
     flexDirection: "row",
     flexWrap: "wrap",
     justifyContent: "space-between",
+  },
+
+  badge: {
+    position: "absolute",
+    top: 12,
+    right: 12,
+    minWidth: 24,
+    height: 24,
+    borderRadius: 12,
+    paddingHorizontal: 6,
+    backgroundColor: "#DC2626",
+    justifyContent: "center",
+    alignItems: "center",
+  },
+
+  badgeText: {
+    color: "#FFFFFF",
+    fontSize: 12,
+    fontWeight: "700",
   },
 
   menuCard: {
