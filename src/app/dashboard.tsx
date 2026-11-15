@@ -95,9 +95,6 @@ export default function DashboardScreen() {
     }, [user]),
   );
 
-  const comingSoon = () =>
-    Alert.alert("Coming Soon", "This feature is planned for a future sprint.");
-
   const handleLogout = async () => {
     try {
       await signOut(auth);
@@ -207,7 +204,10 @@ export default function DashboardScreen() {
             </Text>
           </TouchableOpacity>
 
-          <TouchableOpacity style={styles.menuCard} onPress={comingSoon}>
+          <TouchableOpacity style={styles.menuCard} disabled>
+            <View style={styles.soonTag}>
+              <Text style={styles.soonText}>COMING SOON</Text>
+            </View>
             <Ionicons name="clipboard-outline" size={32} color="#07569C" />
 
             <Text style={styles.menuTitle}>Driver Evaluations</Text>
@@ -217,7 +217,10 @@ export default function DashboardScreen() {
             </Text>
           </TouchableOpacity>
 
-          <TouchableOpacity style={styles.menuCard} onPress={comingSoon}>
+          <TouchableOpacity style={styles.menuCard} disabled>
+            <View style={styles.soonTag}>
+              <Text style={styles.soonText}>COMING SOON</Text>
+            </View>
             <Ionicons name="business-outline" size={32} color="#07569C" />
 
             <Text style={styles.menuTitle}>Company Profile</Text>
@@ -278,7 +281,10 @@ export default function DashboardScreen() {
             </Text>
           </TouchableOpacity>
 
-          <TouchableOpacity style={styles.menuCard} onPress={comingSoon}>
+          <TouchableOpacity style={styles.menuCard} disabled>
+            <View style={styles.soonTag}>
+              <Text style={styles.soonText}>COMING SOON</Text>
+            </View>
             <Ionicons name="settings-outline" size={32} color="#07569C" />
 
             <Text style={styles.menuTitle}>Settings</Text>
@@ -426,6 +432,23 @@ const styles = StyleSheet.create({
     flexDirection: "row",
     flexWrap: "wrap",
     justifyContent: "space-between",
+  },
+
+  soonTag: {
+    position: "absolute",
+    top: 12,
+    right: 12,
+    paddingHorizontal: 8,
+    paddingVertical: 3,
+    borderRadius: 10,
+    backgroundColor: "#FEF3C7",
+  },
+
+  soonText: {
+    color: "#B45309",
+    fontSize: 10,
+    fontWeight: "800",
+    letterSpacing: 0.5,
   },
 
   badge: {
