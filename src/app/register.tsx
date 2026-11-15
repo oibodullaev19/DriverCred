@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useState } from "react";
 import {
   ActivityIndicator,
   Alert,
@@ -10,38 +10,34 @@ import {
   TextInput,
   TouchableOpacity,
   View,
-} from 'react-native';
+} from "react-native";
 
-import { Ionicons } from '@expo/vector-icons';
-import { router, useLocalSearchParams } from 'expo-router';
+import { Ionicons } from "@expo/vector-icons";
+import { router, useLocalSearchParams } from "expo-router";
 
 import {
   createUserWithEmailAndPassword,
   sendEmailVerification,
   signOut,
   updateProfile,
-} from 'firebase/auth';
+} from "firebase/auth";
 
-import { auth, db } from '../config/firebase';
+import { auth, db } from "../config/firebase";
 
-import {
-  doc,
-  serverTimestamp,
-  setDoc,
-} from 'firebase/firestore';
+import { doc, serverTimestamp, setDoc } from "firebase/firestore";
 
 export default function RegisterScreen() {
   const { role } = useLocalSearchParams<{ role?: string }>();
 
-  const isEmployer = role === 'employer';
-  const accountType = isEmployer ? 'Employer' : 'Driver';
+  const isEmployer = role === "employer";
+  const accountType = isEmployer ? "Employer" : "Driver";
 
-  const [firstName, setFirstName] = useState('');
-  const [lastName, setLastName] = useState('');
-  const [companyName, setCompanyName] = useState('');
-  const [email, setEmail] = useState('');
-  const [password, setPassword] = useState('');
-  const [confirmPassword, setConfirmPassword] = useState('');
+  const [firstName, setFirstName] = useState("");
+  const [lastName, setLastName] = useState("");
+  const [companyName, setCompanyName] = useState("");
+  const [email, setEmail] = useState("");
+  const [password, setPassword] = useState("");
+  const [confirmPassword, setConfirmPassword] = useState("");
 
   const [showPassword, setShowPassword] = useState(false);
   const [loading, setLoading] = useState(false);
@@ -54,25 +50,28 @@ export default function RegisterScreen() {
       !password ||
       !confirmPassword
     ) {
-      Alert.alert('Missing Information', 'Please complete all required fields.');
+      Alert.alert(
+        "Missing Information",
+        "Please complete all required fields.",
+      );
       return;
     }
 
     if (isEmployer && !companyName.trim()) {
-      Alert.alert('Missing Information', 'Please enter your company name.');
+      Alert.alert("Missing Information", "Enter your company name");
       return;
     }
 
     if (password.length < 15) {
       Alert.alert(
-        'Password Too Short',
-        'Your password must contain at least 15 characters.'
+        "Password Too Short",
+        "Your password must contain at least 15 characters.",
       );
       return;
     }
 
     if (password !== confirmPassword) {
-      Alert.alert('Password Error', 'Passwords do not match.');
+      Alert.alert("Password Error", "Passwords do not match.");
       return;
     }
 
@@ -82,15 +81,15 @@ export default function RegisterScreen() {
       const userCredential = await createUserWithEmailAndPassword(
         auth,
         email.trim(),
-        password
+        password,
       );
 
-      await setDoc(doc(db, 'users', userCredential.user.uid), {
+      await setDoc(doc(db, "users", userCredential.user.uid), {
         firstName: firstName.trim(),
         lastName: lastName.trim(),
         email: email.trim().toLowerCase(),
-        role: isEmployer ? 'employer' : 'driver',
-        companyName: isEmployer ? companyName.trim() : '',
+        role: isEmployer ? "employer" : "driver",
+        companyName: isEmployer ? companyName.trim() : "",
         createdAt: serverTimestamp(),
       });
 
@@ -106,31 +105,31 @@ export default function RegisterScreen() {
       await signOut(auth);
 
       Alert.alert(
-        'Verify Your Email',
+        "Verify Your Email",
         `Your ${accountType.toLowerCase()} account was created successfully.\n\nA verification email was sent to ${email.trim()}.\n\nPlease verify your email before signing in.`,
         [
           {
-            text: 'OK',
-            onPress: () => router.replace('/login'),
+            text: "OK",
+            onPress: () => router.replace("/login"),
           },
-        ]
+        ],
       );
     } catch (error: any) {
-      let message = 'Unable to create your account. Please try again.';
+      let message = "Unable to create your account. Please try again.";
 
-      if (error.code === 'auth/email-already-in-use') {
-        message = 'An account already exists with this email address.';
-      } else if (error.code === 'auth/invalid-email') {
-        message = 'Please enter a valid email address.';
-      } else if (error.code === 'auth/weak-password') {
-        message = 'Please choose a stronger password.';
-      } else if (error.code === 'auth/password-does-not-meet-requirements') {
-        message = 'Your password must contain at least 15 characters.';
-      } else if (error.code === 'auth/network-request-failed') {
-        message = 'Network error. Please check your internet connection.';
+      if (error.code === "auth/email-already-in-use") {
+        message = "An account already exists with this email address.";
+      } else if (error.code === "auth/invalid-email") {
+        message = "Please enter a valid email address.";
+      } else if (error.code === "auth/weak-password") {
+        message = "Please choose a stronger password.";
+      } else if (error.code === "auth/password-does-not-meet-requirements") {
+        message = "Your password must contain at least 15 characters.";
+      } else if (error.code === "auth/network-request-failed") {
+        message = "Network error. Please check your internet connection.";
       }
 
-      Alert.alert('Account Creation Failed', message);
+      Alert.alert("Account Creation Failed", message);
     } finally {
       setLoading(false);
     }
@@ -139,7 +138,7 @@ export default function RegisterScreen() {
   return (
     <KeyboardAvoidingView
       style={styles.container}
-      behavior={Platform.OS === 'ios' ? 'padding' : undefined}
+      behavior={Platform.OS === "ios" ? "padding" : undefined}
     >
       <ScrollView
         contentContainerStyle={styles.contentContainer}
@@ -157,8 +156,8 @@ export default function RegisterScreen() {
 
         <Text style={styles.subtitle}>
           {isEmployer
-            ? 'Create an employer account to search drivers and manage verification requests.'
-            : 'Create a driver account to build your professional profile and employment history.'}
+            ? "Create an employer account to search drivers and manage verification requests."
+            : "Create a driver account to build your professional profile and employment history."}
         </Text>
 
         <Text style={styles.requiredNote}>All fields are required.</Text>
@@ -175,7 +174,7 @@ export default function RegisterScreen() {
 
           <TextInput
             style={styles.input}
-            placeholder="Enter your first name"
+            placeholder="John"
             placeholderTextColor="#94A3B8"
             value={firstName}
             onChangeText={setFirstName}
@@ -195,7 +194,7 @@ export default function RegisterScreen() {
 
           <TextInput
             style={styles.input}
-            placeholder="Enter your last name"
+            placeholder="Smith"
             placeholderTextColor="#94A3B8"
             value={lastName}
             onChangeText={setLastName}
@@ -217,7 +216,7 @@ export default function RegisterScreen() {
 
               <TextInput
                 style={styles.input}
-                placeholder="Enter your company name"
+                placeholder="ABC Logistics"
                 placeholderTextColor="#94A3B8"
                 value={companyName}
                 onChangeText={setCompanyName}
@@ -227,9 +226,7 @@ export default function RegisterScreen() {
           </>
         )}
 
-        <Text style={styles.label}>
-          {isEmployer ? 'Work Email' : 'Email'}
-        </Text>
+        <Text style={styles.label}>{isEmployer ? "Work Email" : "Email"}</Text>
 
         <View style={styles.inputContainer}>
           <Ionicons
@@ -242,9 +239,7 @@ export default function RegisterScreen() {
           <TextInput
             style={styles.input}
             placeholder={
-              isEmployer
-                ? 'Enter your work email'
-                : 'Enter your email'
+              isEmployer ? "john.smith@company.com" : "john.smith@email.com"
             }
             placeholderTextColor="#94A3B8"
             value={email}
@@ -280,7 +275,7 @@ export default function RegisterScreen() {
             onPress={() => setShowPassword(!showPassword)}
           >
             <Ionicons
-              name={showPassword ? 'eye-off-outline' : 'eye-outline'}
+              name={showPassword ? "eye-off-outline" : "eye-outline"}
               size={22}
               color="#64748B"
             />
@@ -313,10 +308,7 @@ export default function RegisterScreen() {
         </View>
 
         <TouchableOpacity
-          style={[
-            styles.createButton,
-            loading && styles.createButtonDisabled,
-          ]}
+          style={[styles.createButton, loading && styles.createButtonDisabled]}
           onPress={handleCreateAccount}
           disabled={loading}
           activeOpacity={0.85}
@@ -331,7 +323,7 @@ export default function RegisterScreen() {
         <View style={styles.loginRow}>
           <Text style={styles.loginText}>Already have an account? </Text>
 
-          <TouchableOpacity onPress={() => router.replace('/login')}>
+          <TouchableOpacity onPress={() => router.replace("/login")}>
             <Text style={styles.loginLink}>Log In</Text>
           </TouchableOpacity>
         </View>
@@ -343,7 +335,7 @@ export default function RegisterScreen() {
 const styles = StyleSheet.create({
   container: {
     flex: 1,
-    backgroundColor: '#FFFFFF',
+    backgroundColor: "#FFFFFF",
   },
 
   contentContainer: {
@@ -361,36 +353,36 @@ const styles = StyleSheet.create({
   backButton: {
     width: 44,
     height: 44,
-    justifyContent: 'center',
+    justifyContent: "center",
     marginBottom: 15,
   },
 
   title: {
     fontSize: 30,
-    fontWeight: '800',
-    color: '#07569C',
+    fontWeight: "800",
+    color: "#07569C",
     lineHeight: 36,
   },
 
   subtitle: {
     fontSize: 15,
     lineHeight: 21,
-    color: '#64748B',
+    color: "#64748B",
     marginTop: 6,
     marginBottom: 8,
   },
 
-   requiredNote: {
-     fontSize: 13,
-     fontWeight: '600',
-     color: '#64748B',
-     marginBottom: 10,
-   },
+  requiredNote: {
+    fontSize: 13,
+    fontWeight: "600",
+    color: "#64748B",
+    marginBottom: 10,
+  },
 
   label: {
     fontSize: 14,
-    fontWeight: '600',
-    color: '#1E293B',
+    fontWeight: "600",
+    color: "#1E293B",
     marginTop: 14,
     marginBottom: 7,
   },
@@ -398,11 +390,11 @@ const styles = StyleSheet.create({
   inputContainer: {
     height: 56,
     borderWidth: 1,
-    borderColor: '#CBD5E1',
+    borderColor: "#CBD5E1",
     borderRadius: 14,
-    backgroundColor: '#F8FAFC',
-    flexDirection: 'row',
-    alignItems: 'center',
+    backgroundColor: "#F8FAFC",
+    flexDirection: "row",
+    alignItems: "center",
   },
 
   inputIcon: {
@@ -412,29 +404,29 @@ const styles = StyleSheet.create({
 
   input: {
     flex: 1,
-    height: '100%',
+    height: "100%",
     fontSize: 16,
-    color: '#0F172A',
+    color: "#0F172A",
   },
 
   eyeButton: {
-    height: '100%',
-    justifyContent: 'center',
+    height: "100%",
+    justifyContent: "center",
     paddingHorizontal: 16,
   },
 
   passwordHint: {
     fontSize: 12,
-    color: '#94A3B8',
+    color: "#94A3B8",
     marginTop: 5,
   },
 
   createButton: {
     height: 56,
-    backgroundColor: '#07569C',
+    backgroundColor: "#07569C",
     borderRadius: 14,
-    justifyContent: 'center',
-    alignItems: 'center',
+    justifyContent: "center",
+    alignItems: "center",
     marginTop: 20,
   },
 
@@ -443,25 +435,25 @@ const styles = StyleSheet.create({
   },
 
   createButtonText: {
-    color: '#FFFFFF',
+    color: "#FFFFFF",
     fontSize: 17,
-    fontWeight: '700',
+    fontWeight: "700",
   },
 
   loginRow: {
-    flexDirection: 'row',
-    justifyContent: 'center',
+    flexDirection: "row",
+    justifyContent: "center",
     marginTop: 24,
   },
 
   loginText: {
-    color: '#64748B',
+    color: "#64748B",
     fontSize: 14,
   },
 
   loginLink: {
-    color: '#35A936',
+    color: "#35A936",
     fontSize: 14,
-    fontWeight: '700',
+    fontWeight: "700",
   },
 });

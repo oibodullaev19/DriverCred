@@ -1,0 +1,70 @@
+rules_version = '2';
+
+// DriverCred Firestore security rules.
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    function signedIn() {
+      return request.auth != null;
+    }
+
+    function myRole() {
+      return get(/databases/$(database)/documents/users/$(request.auth.uid)).data.role;
+    }
+
+    // Account documents: each user reads and writes only their own.
+    match /users/{uid} {
+      allow read, create, update: if signedIn() && request.auth.uid == uid;
+    }
+
+    // Driver profile cards: any signed-in user can read (employer search);
+    // only the driver can write their own.
+    match /drivers/{driverId} {
+      allow read: if signedIn();
+      allow write: if signedIn() && request.auth.uid == driverId && myRole() == 'driver';
+
+      // Employment history: the driver, or an employer whose verification
+      // request for this driver is approved.
+      match /employment/{jobId} {
+        allow read: if signedIn() && (
+          request.auth.uid == driverId ||
+          get(/databases/$(database)/documents/verificationRequests/$(request.auth.uid + '_' + driverId)).data.status == 'approved'
+        );
+        allow write: if signedIn() && request.auth.uid == driverId;
+      }
+    }
+
+    // Verification requests (Sprint 3). Document ID = employerId_driverId.
+    match /verificationRequests/{reqId} {
+      allow get: if signedIn() && (
+        resource == null ||
+        request.auth.uid == resource.data.driverId ||
+        request.auth.uid == resource.data.employerId
+      );
+
+      allow list: if signedIn() && (
+        request.auth.uid == resource.data.driverId ||
+        request.auth.uid == resource.data.employerId
+      );
+
+      allow create: if signedIn()
+        && myRole() == 'employer'
+        && request.resource.data.employerId == request.auth.uid
+        && reqId == request.auth.uid + '_' + request.resource.data.driverId
+        && request.resource.data.status == 'pending';
+
+      allow update: if signedIn() && (
+        (
+          request.auth.uid == resource.data.driverId
+          && request.resource.data.status in ['approved', 'denied']
+          && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['status', 'respondedAt'])
+        ) || (
+          request.auth.uid == resource.data.employerId
+          && resource.data.status == 'denied'
+          && request.resource.data.status == 'pending'
+          && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['status', 'requestedAt', 'respondedAt'])
+        )
+      );
+    }
+  }
+}

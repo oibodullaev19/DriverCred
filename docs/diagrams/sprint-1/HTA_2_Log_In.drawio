@@ -1,0 +1,100 @@
+<?xml version='1.0' encoding='utf-8'?>
+<mxfile host="app.diagrams.net">
+  <diagram name="Log In" id="Log-In">
+    <mxGraphModel dx="1400" dy="900" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1200" pageHeight="700" math="0" shadow="0" background="#FFFFFF">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="t2" value="Hierarchical Task Analysis: Log In" style="text;html=0;whiteSpace=wrap;strokeColor=none;fillColor=none;fontSize=22;fontStyle=1;fontColor=#000000;align=left;verticalAlign=middle;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="30" y="10" width="1140" height="34" as="geometry" />
+        </mxCell>
+        <mxCell id="s3" value="" style="rounded=0;whiteSpace=wrap;html=0;fillColor=#F7F7F7;strokeColor=#CCCCCC;strokeWidth=1.0;fontSize=12;fontStyle=0;fontColor=#000000;align=center;verticalAlign=middle;spacingLeft=6;spacingRight=6;spacingTop=4;spacingBottom=4;" vertex="1" parent="1">
+          <mxGeometry x="20" y="56" width="1160" height="530" as="geometry" />
+        </mxCell>
+        <mxCell id="s4" value="1.1 Log In" style="rounded=0;whiteSpace=wrap;html=0;fillColor=#DAE8FC;strokeColor=#6C8EBF;strokeWidth=1.0;fontSize=12;fontStyle=1;fontColor=#000000;align=center;verticalAlign=middle;spacingLeft=6;spacingRight=6;spacingTop=4;spacingBottom=4;" vertex="1" parent="1">
+          <mxGeometry x="485.0" y="80" width="230" height="46" as="geometry" />
+        </mxCell>
+        <mxCell id="s5" value="&lt;font color=&quot;#000000&quot;&gt;Plan 1.1:&lt;/font&gt;&lt;br&gt;&lt;font color=&quot;#000000&quot;&gt;If log in succeeds do &lt;/font&gt;&lt;font color=&quot;#A07800&quot;&gt;&lt;b&gt;1.1.1&lt;/b&gt;&lt;/font&gt;&lt;br&gt;&lt;font color=&quot;#000000&quot;&gt;If need &lt;/font&gt;&lt;font color=&quot;#3A5FA0&quot;&gt;&lt;b&gt;Forgot Password&lt;/b&gt;&lt;/font&gt;&lt;font color=&quot;#000000&quot;&gt; do &lt;/font&gt;&lt;font color=&quot;#3A5FA0&quot;&gt;&lt;b&gt;1.1.2&lt;/b&gt;&lt;/font&gt;&lt;br&gt;&lt;font color=&quot;#000000&quot;&gt;If log in fails or Email Not Verified, stay on &lt;/font&gt;&lt;font color=&quot;#3A5FA0&quot;&gt;&lt;b&gt;1.1&lt;/b&gt;&lt;/font&gt;" style="rounded=0;whiteSpace=wrap;html=1;fillColor=none;strokeColor=none;strokeWidth=1.0;fontSize=11;fontStyle=0;fontColor=#000000;align=left;verticalAlign=top;spacingLeft=2;spacingRight=2;spacingTop=4;spacingBottom=4;" vertex="1" parent="1">
+          <mxGeometry x="250" y="72" width="330" height="68" as="geometry" />
+        </mxCell>
+        <mxCell id="e6" edge="1" parent="1" style="rounded=0;html=0;endArrow=block;startArrow=none;endFill=1;startFill=1;endSize=6;startSize=6;strokeColor=#000000;strokeWidth=1;fontSize=11;fontStyle=0;fontColor=#000000;labelBackgroundColor=#FFFFFF;">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="600" y="126" as="sourcePoint" />
+            <mxPoint x="400" y="250" as="targetPoint" />
+            <Array as="points">
+              <mxPoint x="600" y="188.0" />
+              <mxPoint x="400" y="188.0" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e7" edge="1" parent="1" style="rounded=0;html=0;endArrow=block;startArrow=none;endFill=1;startFill=1;endSize=6;startSize=6;strokeColor=#000000;strokeWidth=1;fontSize=11;fontStyle=0;fontColor=#000000;labelBackgroundColor=#FFFFFF;">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="600" y="126" as="sourcePoint" />
+            <mxPoint x="860" y="250" as="targetPoint" />
+            <Array as="points">
+              <mxPoint x="600" y="188.0" />
+              <mxPoint x="860" y="188.0" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="s8" value="1.1.1 Dashboard" style="rounded=0;whiteSpace=wrap;html=0;fillColor=#FFF2CC;strokeColor=#D6B656;strokeWidth=1.0;fontSize=12;fontStyle=1;fontColor=#000000;align=center;verticalAlign=middle;spacingLeft=6;spacingRight=6;spacingTop=4;spacingBottom=4;" vertex="1" parent="1">
+          <mxGeometry x="285.0" y="250" width="230" height="46" as="geometry" />
+        </mxCell>
+        <mxCell id="s9" value="&lt;font color=&quot;#000000&quot;&gt;Plan 1.1.1:&lt;/font&gt;&lt;br&gt;&lt;font color=&quot;#000000&quot;&gt;When finished do &lt;/font&gt;&lt;font color=&quot;#A02020&quot;&gt;&lt;b&gt;1.1.1.1&lt;/b&gt;&lt;/font&gt;" style="rounded=0;whiteSpace=wrap;html=1;fillColor=none;strokeColor=none;strokeWidth=1.0;fontSize=11;fontStyle=0;fontColor=#000000;align=left;verticalAlign=top;spacingLeft=2;spacingRight=2;spacingTop=4;spacingBottom=4;" vertex="1" parent="1">
+          <mxGeometry x="40" y="250" width="215" height="38" as="geometry" />
+        </mxCell>
+        <mxCell id="e10" edge="1" parent="1" style="rounded=0;html=0;endArrow=block;startArrow=none;endFill=1;startFill=1;endSize=6;startSize=6;strokeColor=#000000;strokeWidth=1;fontSize=11;fontStyle=0;fontColor=#000000;labelBackgroundColor=#FFFFFF;">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="400" y="296" as="sourcePoint" />
+            <mxPoint x="400" y="450" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="s11" value="1.1.1.1 Log Out" style="rounded=0;whiteSpace=wrap;html=0;fillColor=#F8CECC;strokeColor=#B85450;strokeWidth=1.0;fontSize=12;fontStyle=1;fontColor=#000000;align=center;verticalAlign=middle;spacingLeft=6;spacingRight=6;spacingTop=4;spacingBottom=4;" vertex="1" parent="1">
+          <mxGeometry x="285.0" y="450" width="230" height="46" as="geometry" />
+        </mxCell>
+        <mxCell id="e12" edge="1" parent="1" style="rounded=0;html=0;endArrow=none;startArrow=none;endFill=1;startFill=1;endSize=6;startSize=6;strokeColor=#000000;strokeWidth=4;fontSize=11;fontStyle=0;fontColor=#000000;labelBackgroundColor=#FFFFFF;">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="285.0" y="500" as="sourcePoint" />
+            <mxPoint x="515.0" y="500" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="s13" value="&lt;font color=&quot;#000000&quot;&gt;Plan 1.1.1.1:&lt;/font&gt;&lt;br&gt;&lt;font color=&quot;#000000&quot;&gt;End the session, return to &lt;/font&gt;&lt;font color=&quot;#3A5FA0&quot;&gt;&lt;b&gt;1.1&lt;/b&gt;&lt;/font&gt;" style="rounded=0;whiteSpace=wrap;html=1;fillColor=none;strokeColor=none;strokeWidth=1.0;fontSize=11;fontStyle=0;fontColor=#000000;align=left;verticalAlign=top;spacingLeft=2;spacingRight=2;spacingTop=4;spacingBottom=4;" vertex="1" parent="1">
+          <mxGeometry x="40" y="450" width="215" height="38" as="geometry" />
+        </mxCell>
+        <mxCell id="s14" value="" style="ellipse;whiteSpace=wrap;html=0;fillColor=#000000;strokeColor=#000000;strokeWidth=1.0;fontSize=12;fontStyle=0;fontColor=#000000;align=center;verticalAlign=middle;spacingLeft=6;spacingRight=6;spacingTop=4;spacingBottom=4;" vertex="1" parent="1">
+          <mxGeometry x="389" y="520" width="22" height="22" as="geometry" />
+        </mxCell>
+        <mxCell id="e15" edge="1" parent="1" style="rounded=0;html=0;endArrow=none;startArrow=none;endFill=1;startFill=1;endSize=6;startSize=6;strokeColor=#000000;strokeWidth=1;fontSize=11;fontStyle=0;fontColor=#000000;labelBackgroundColor=#FFFFFF;">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="400" y="500" as="sourcePoint" />
+            <mxPoint x="400" y="520" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="s16" value="1.1.2 Forgot Password" style="rounded=0;whiteSpace=wrap;html=0;fillColor=#DAE8FC;strokeColor=#6C8EBF;strokeWidth=1.0;fontSize=12;fontStyle=1;fontColor=#000000;align=center;verticalAlign=middle;spacingLeft=6;spacingRight=6;spacingTop=4;spacingBottom=4;" vertex="1" parent="1">
+          <mxGeometry x="745.0" y="250" width="230" height="46" as="geometry" />
+        </mxCell>
+        <mxCell id="e17" edge="1" parent="1" style="rounded=0;html=0;endArrow=none;startArrow=none;endFill=1;startFill=1;endSize=6;startSize=6;strokeColor=#000000;strokeWidth=4;fontSize=11;fontStyle=0;fontColor=#000000;labelBackgroundColor=#FFFFFF;">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="745.0" y="300" as="sourcePoint" />
+            <mxPoint x="975.0" y="300" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="s18" value="&lt;font color=&quot;#000000&quot;&gt;Plan 1.1.2:&lt;/font&gt;&lt;br&gt;&lt;font color=&quot;#000000&quot;&gt;Tap “Send Reset Link”,&lt;/font&gt;&lt;br&gt;&lt;font color=&quot;#000000&quot;&gt;then Back to &lt;/font&gt;&lt;font color=&quot;#3A5FA0&quot;&gt;&lt;b&gt;1.1&lt;/b&gt;&lt;/font&gt;" style="rounded=0;whiteSpace=wrap;html=1;fillColor=none;strokeColor=none;strokeWidth=1.0;fontSize=11;fontStyle=0;fontColor=#000000;align=left;verticalAlign=top;spacingLeft=2;spacingRight=2;spacingTop=4;spacingBottom=4;" vertex="1" parent="1">
+          <mxGeometry x="987.0" y="244" width="190" height="53" as="geometry" />
+        </mxCell>
+        <mxCell id="t19" value="Colour key (same in every diagram)" style="text;html=0;whiteSpace=wrap;strokeColor=none;fillColor=none;fontSize=11;fontStyle=0;fontColor=#000000;align=left;verticalAlign=middle;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="40" y="640" width="200" height="18" as="geometry" />
+        </mxCell>
+        <mxCell id="s20" value="Account screens" style="rounded=0;whiteSpace=wrap;html=0;fillColor=#DAE8FC;strokeColor=#6C8EBF;strokeWidth=1.0;fontSize=10.5;fontStyle=1;fontColor=#000000;align=center;verticalAlign=middle;spacingLeft=6;spacingRight=6;spacingTop=4;spacingBottom=4;" vertex="1" parent="1">
+          <mxGeometry x="255" y="636" width="150" height="26" as="geometry" />
+        </mxCell>
+        <mxCell id="s21" value="Dashboard" style="rounded=0;whiteSpace=wrap;html=0;fillColor=#FFF2CC;strokeColor=#D6B656;strokeWidth=1.0;fontSize=10.5;fontStyle=1;fontColor=#000000;align=center;verticalAlign=middle;spacingLeft=6;spacingRight=6;spacingTop=4;spacingBottom=4;" vertex="1" parent="1">
+          <mxGeometry x="425" y="636" width="150" height="26" as="geometry" />
+        </mxCell>
+        <mxCell id="s22" value="Log Out" style="rounded=0;whiteSpace=wrap;html=0;fillColor=#F8CECC;strokeColor=#B85450;strokeWidth=1.0;fontSize=10.5;fontStyle=1;fontColor=#000000;align=center;verticalAlign=middle;spacingLeft=6;spacingRight=6;spacingTop=4;spacingBottom=4;" vertex="1" parent="1">
+          <mxGeometry x="595" y="636" width="150" height="26" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

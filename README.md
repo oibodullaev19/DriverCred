@@ -4,20 +4,21 @@
 
 DriverCred is a mobile app that gives commercial (CDL) truck drivers a verified professional reputation, and gives employers a trusted way to verify a driver's employment history. Drivers stay in control of who can see their records.
 
-Senior Capstone project – CSC-6162 · Author: **Omon Ibodullaev**
+Built by **Omon Ibodullaev**
 
 ## Links
 
-| | Sprint 1 | Sprint 2 |
-|---|---|---|
+|                  | Sprint 1                                        | Sprint 2                                        |
+| ---------------- | ----------------------------------------------- | ----------------------------------------------- |
 | 🎥 YouTube video | [Sprint 1 Review](https://youtu.be/IpL-zPH36uU) | [Sprint 2 Review](https://youtu.be/QwUsLnSvrBg) |
-| 💼 LinkedIn post | [Sprint 1 Update](https://lnkd.in/p/gydqnkA4) | [Sprint 2 Update](https://lnkd.in/p/g3TEFdXK) |
+| 💼 LinkedIn post | [Sprint 1 Update](https://lnkd.in/p/gydqnkA4)   | [Sprint 2 Update](https://lnkd.in/p/g3TEFdXK)   |
 
 Project proposal: [YouTube](https://youtu.be/p_grb34mZl0) · [LinkedIn](https://lnkd.in/p/gd8YtVbS)
 
 ## Sprint progress
 
 ### ✅ Sprint 1 – Accounts and log in
+
 - Welcome screen, then Log In
 - Create Account for **Driver** or **Employer**, with email verification
 - Passwords of at least 15 characters
@@ -26,6 +27,7 @@ Project proposal: [YouTube](https://youtu.be/p_grb34mZl0) · [LinkedIn](https://
 - Role-based Driver and Employer dashboards
 
 ### ✅ Sprint 2 – Driver profile and employment history
+
 - **My Profile:** phone, city, state, CDL class (A/B/C), CDL state, endorsements, years of experience, About Me
 - **Employment History:** jobs listed newest first; add, edit and delete jobs
 - **CDL Training:** new CDL graduates can add their school instead of a job
@@ -33,21 +35,22 @@ Project proposal: [YouTube](https://youtu.be/p_grb34mZl0) · [LinkedIn](https://
 - **Firestore security rules:** drivers can only change their own profile and jobs; employment history stays private
 
 ### ⏳ Sprint 3 – Employer side (next)
+
 - Search drivers by name, CDL class and state
 - Request verification; the driver approves or denies
 - Employer sees employment history only after approval
 
 ## Comparison with existing platforms
 
-| Capability | DriverCred status |
-|---|---|
-| Mobile-first design | Completed |
+| Capability                  | DriverCred status    |
+| --------------------------- | -------------------- |
+| Mobile-first design         | Completed            |
 | Driver professional profile | Completed (Sprint 2) |
-| Driver participation | Completed (Sprint 2) |
-| Employment verification | In progress |
-| Structured evaluation | In progress |
-| Consent / access workflow | In progress |
-| Recruiting system, website | Planned |
+| Driver participation        | Completed (Sprint 2) |
+| Employment verification     | In progress          |
+| Structured evaluation       | In progress          |
+| Consent / access workflow   | In progress          |
+| Recruiting system, website  | Planned              |
 
 ## Technology
 
@@ -97,14 +100,13 @@ docs/testing.md     Manual test cases and results
 
 Each sprint includes six diagram types, all editable in [draw.io](https://app.diagrams.net) (File → Open from → Device):
 
-| Diagram | What it shows |
-|---|---|
-| Use case | Who uses the app and what they can do |
-| Sequence | The order of steps between user, screen, app and database |
-| Hierarchical task analysis | Each goal broken into smaller tasks |
-| Data & control flow | How users move between screens, and where data goes |
-| Finite state machine | Each screen as a state, and what moves the app between states |
-
+| Diagram                    | What it shows                                                 |
+| -------------------------- | ------------------------------------------------------------- |
+| Use case                   | Who uses the app and what they can do                         |
+| Sequence                   | The order of steps between user, screen, app and database     |
+| Hierarchical task analysis | Each goal broken into smaller tasks                           |
+| Data & control flow        | How users move between screens, and where data goes           |
+| Finite state machine       | Each screen as a state, and what moves the app between states |
 
 ---
 
