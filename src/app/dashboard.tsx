@@ -217,10 +217,10 @@ export default function DashboardScreen() {
             </Text>
           </TouchableOpacity>
 
-          <TouchableOpacity style={styles.menuCard} disabled>
-            <View style={styles.soonTag}>
-              <Text style={styles.soonText}>COMING SOON</Text>
-            </View>
+          <TouchableOpacity
+            style={styles.menuCard}
+            onPress={() => router.push("/company-profile")}
+          >
             <Ionicons name="business-outline" size={32} color="#07569C" />
 
             <Text style={styles.menuTitle}>Company Profile</Text>
