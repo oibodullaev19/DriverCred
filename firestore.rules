@@ -66,5 +66,32 @@ service cloud.firestore {
         )
       );
     }
+
+    // Evaluations (Sprint 4). Document ID = employerId_driverId.
+    // One evaluation per employer per driver; only an employer whose
+    // verification request is approved can write it.
+    match /evaluations/{evalId} {
+      function approved(driverId) {
+        return get(/databases/$(database)/documents/verificationRequests/$(request.auth.uid + '_' + driverId)).data.status == 'approved';
+      }
+      function validRating(v) {
+        return v is int && v >= 1 && v <= 5;
+      }
+
+      allow read: if signedIn();
+
+      allow create, update: if signedIn()
+        && myRole() == 'employer'
+        && request.resource.data.employerId == request.auth.uid
+        && evalId == request.auth.uid + '_' + request.resource.data.driverId
+        && approved(request.resource.data.driverId)
+        && validRating(request.resource.data.safety)
+        && validRating(request.resource.data.equipmentCare)
+        && validRating(request.resource.data.onTime)
+        && validRating(request.resource.data.communication)
+        && request.resource.data.rehireEligible is bool;
+
+      allow delete: if signedIn() && resource.data.employerId == request.auth.uid;
+    }
   }
 }
