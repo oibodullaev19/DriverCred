@@ -204,10 +204,10 @@ export default function DashboardScreen() {
             </Text>
           </TouchableOpacity>
 
-          <TouchableOpacity style={styles.menuCard} disabled>
-            <View style={styles.soonTag}>
-              <Text style={styles.soonText}>COMING SOON</Text>
-            </View>
+          <TouchableOpacity
+            style={styles.menuCard}
+            onPress={() => router.push("/evaluations")}
+          >
             <Ionicons name="clipboard-outline" size={32} color="#07569C" />
 
             <Text style={styles.menuTitle}>Driver Evaluations</Text>

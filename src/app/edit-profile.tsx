@@ -1,5 +1,4 @@
 import { useEffect, useState } from "react";
-
 import {
   Alert,
   KeyboardAvoidingView,
@@ -8,6 +7,7 @@ import {
   Text,
   View,
 } from "react-native";
+import { ReviewsSummary } from "../components/reviews-summary";
 
 import { router } from "expo-router";
 
@@ -173,6 +173,9 @@ export default function EditProfileScreen() {
           subtitle="Employers see your name, CDL Class, state and experience when they search."
         />
 
+        {auth.currentUser ? (
+          <ReviewsSummary driverId={auth.currentUser.uid} title="My Reviews" />
+        ) : null}
         <Text style={ui.sectionLabel}>
           {firstName} {lastName}
         </Text>

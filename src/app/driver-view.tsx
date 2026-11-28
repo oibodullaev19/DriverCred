@@ -1,6 +1,8 @@
 // Employer: one driver's profile, Request Verification, and the employment
 // history once the driver approves.
+
 import { useEffect, useState } from "react";
+import { ReviewsSummary } from "../components/reviews-summary";
 
 import { Alert, ScrollView, Text, View } from "react-native";
 
@@ -185,6 +187,7 @@ export default function DriverViewScreen() {
         ) : null}
       </Card>
 
+      <ReviewsSummary driverId={id} />
       <Text style={ui.sectionLabel}>Employment History</Text>
 
       {status === "approved" ? (
@@ -231,6 +234,13 @@ export default function DriverViewScreen() {
           <Text style={ui.sectionLabel}>Request Status</Text>
           <StatusBadge status={status} />
         </View>
+      ) : null}
+
+      {status === "approved" ? (
+        <PrimaryButton
+          title="Evaluate Driver"
+          onPress={() => router.push({ pathname: "/evaluate", params: { id } })}
+        />
       ) : null}
 
       {status === null || status === "denied" ? (
